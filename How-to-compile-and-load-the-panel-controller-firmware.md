@@ -1,0 +1,5 @@
+- check out the panel controller souce code from the repository or you can just download the [panelcontroller.hex](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/panelcontroller.hex) and [flash1152.bat](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/flash1152.bat) and save them in the same folder
+- flash the hex file to the panel controller
+  - goto the Device Manager on the PC and identify the COM port used by the USB serial driver
+  - edit the `flash1152.bat` file and change the avrdude port argument to the correct port (default is `-P COM5`)
+  - turn on the panel controller hardware, the rightmost LED will turn on. Within 3 seconds double-click the flash1152.bat icon, this should open up a command window and the hex file will be downloaded
