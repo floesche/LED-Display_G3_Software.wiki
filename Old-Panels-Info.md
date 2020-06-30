@@ -4,8 +4,7 @@ Author: [Michael Reiser](https://github.com/mbreiser)
 
 This is a rather new system and still has a very small user community. As we get more users, it is very important to make use of peoples' experiences, suggestions, and improvements. I am especially eager to have people offer to improve the documentation. Please send any updates, improvements, troubleshooting suggestions, etc. to the mailing list (after joining it, of course). This page documents the technical details of the system. A [user guide](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/flight_simulator_user_guide3.doc), written by Mark Frye, Michael Dickinson, and Michael Reiser, introduces new users to this system (and its use as a flight arena for flies).
 
-A methods paper has been published that describes most of the basics of this system: \\
-[A modular display system for insect behavioral neuroscience](https://doi.org/10.1016/j.jneumeth.2007.07.019). Reiser MB, Dickinson MH. J Neurosci Methods. 2008 Jan 30;167(2):127-39.
+A methods paper has been published that describes most of the basics of this system: [A modular display system for insect behavioral neuroscience](https://doi.org/10.1016/j.jneumeth.2007.07.019). Reiser MB, Dickinson MH. J Neurosci Methods. 2008 Jan 30;167(2):127-39.
 
 # Mailing List
 
