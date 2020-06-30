@@ -1,0 +1,7 @@
+- [Home](https://github.com/reiserlab/Panel-G3-Software/wiki)
+- [User Guide](https://github.com/reiserlab/Panel-G3-Software/wiki/User-Guide)
+- [Quick Start](https://github.com/reiserlab/Panel-G3-Software/wiki/Quick-Start)
+- [Troubleshooting](https://github.com/reiserlab/Panel-G3-Software/wiki/Troubleshooting)
+- [Performance](https://github.com/reiserlab/Panel-G3-Software/wiki/Performance)
+- [Old Panels Info](https://github.com/reiserlab/Panel-G3-Software/wiki/Old-Panels-Info)
+- [Panel G3 Hardware](https://github.com/reiserlab/Panel-G3-Hardware)
