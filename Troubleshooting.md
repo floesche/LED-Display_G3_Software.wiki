@@ -49,4 +49,4 @@ This issue will be corrected in future firmware releases.
 1. If using an SD card that has not been formatted after many writes, the onset time of position functions may be affected. If you notice there is a large delay to the start of a position or velocity function, try formatting the SD card (fat32) for better performance. Alternatively, adding a several milisecond pause after the set position function command can also fix this issue (for minor offsets). 
 
 
-For more hardware oriented troubleshooting, see the [[https://bitbucket.org/mreiser/panels-hardware/wiki/Troubleshooting | panels-hardware troubleshooting guide]].
+For more hardware oriented troubleshooting, see the [panels-hardware troubleshooting guide](https://github.com/reiserlab/Panel-G3-Hardware/wiki/Troubleshooting).
