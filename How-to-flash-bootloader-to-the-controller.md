@@ -1,0 +1,6 @@
+- download the [bootloader](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/BootloaderMkII_gcc.hex) for the controller.
+- connect ISP to the controller board
+- open AVR studio, press the avr button
+- in the main tab, choose ATXmega128A1
+- in the fuses tab, choose boot loader reset for the BOOTRST and press program button
+- in the program tab, choose the boot loader hex file in the flash frame and then press program button
