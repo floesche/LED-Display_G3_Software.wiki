@@ -89,7 +89,7 @@ The software running on each Panel's Atmega8 microcontroller is written in C cod
 
 ### Support for Gray Scale
 
-Multiple levels of //greenscale// patterns are supported by the panels. This is accomplished by further dividing the 4 kHz refresh of the panels into either 3 or 7 pieces. When divided into 3 time segments, 4 greenscale levels are possible - that is each LED can be on for 0, 1, 2, or 3 of the 3 possible time slices. Similarly, when divided into 7 time segments, 8 greenscale levels are possible - each LED can be on for 0,1,...,7 of the 7 total time slices. When measured with a photomoter, this scheme is remarkably linear, e.g. the luminance measured for greenlevel 6 is almost exactly 3 times the luminance measured for greenlevel 2. This does reduce the minimum refresh rate to about 570 Hz for the 7 levels (so-called `Gray_Scale = 7`), and to about 1333 Hz for the 3 levels (so-called `Gray_Scale = 3`). The simplest implementation of this would use 7 copies of the 64-bit pattern map, each bit specifying whether each LED should be on during each time slice. However, we take advantage of binary decoding - so we need twice the bits - 16 bytes for each pattern frame at {{{Gray_Scale = 3}}}, and 24 bytes for each panels piece of a `Gray_Scale = 7` pattern. The actual way this is done is just a lot of messy, uninteresting boolean algebra, please read the code if you are interested.
+Multiple levels of //greenscale// patterns are supported by the panels. This is accomplished by further dividing the 4 kHz refresh of the panels into either 3 or 7 pieces. When divided into 3 time segments, 4 greenscale levels are possible - that is each LED can be on for 0, 1, 2, or 3 of the 3 possible time slices. Similarly, when divided into 7 time segments, 8 greenscale levels are possible - each LED can be on for 0,1,...,7 of the 7 total time slices. When measured with a photomoter, this scheme is remarkably linear, e.g. the luminance measured for greenlevel 6 is almost exactly 3 times the luminance measured for greenlevel 2. This does reduce the minimum refresh rate to about 570 Hz for the 7 levels (so-called `Gray_Scale = 7`), and to about 1333 Hz for the 3 levels (so-called `Gray_Scale = 3`). The simplest implementation of this would use 7 copies of the 64-bit pattern map, each bit specifying whether each LED should be on during each time slice. However, we take advantage of binary decoding - so we need twice the bits - 16 bytes for each pattern frame at `Gray_Scale = 3`, and 24 bytes for each panels piece of a `Gray_Scale = 7` pattern. The actual way this is done is just a lot of messy, uninteresting boolean algebra, please read the code if you are interested.
 
 ### Panel Address
 
@@ -100,15 +100,15 @@ The address of each panel can be any integer from 1 - 127. The 0 address is rese
 
 Because each panel has a microprocessor on-board, each panel needs to be programmed individually. The programming interface (or ISP, in system programming) lines only connect to the microprocessor when the panel is in the left-most position of the controller board, or the plug on the case-mount portion of the controller PCB. The procedure described here is for programming G2 panels (the fuse setting are different for G3 panels). In some eventual future, programming will be done directly from the Matlab interface. As of right now the procedure is as follows:
 
-1. Once the panel is in place, connect the programming device to the 6 pin header, labelled {{{Panel ISP}}}.
+1. Once the panel is in place, connect the programming device to the 6 pin header, labelled **Panel ISP**.
 2. Open AVR Studio and start the AVR programming tool STK500/AVRISP from the tools menu.
 3. Test the connection by selecting the Atmega8 device from the drop-down menu, and then in the advanced tab try to read signature. If these match, move on, otherwise check the connections, restart, etc.
-4. Program the fuses - this is done from the {{{Fuses}}} tab – these options should be set: {{{Preserve EEPROM memory through chip erase cycle}}} to on, and  set clock rate to the last choice: {{{Ext. Crystal/Resonator High Freq.: Start-up time 16K CK + 64 ms}}}. It is also a good idea to set {{{Brown-out detection level at VCC=4.0V}}} and {{{Brown-out detection enabled}}}.
-5. Program the EEPROM on the Atmega8 by selecting the {{{Program}}} tab and electing the input hex file as: {{{panel.eep}}}, and then programming the chip.
-6. Program the flash on the Atmega8 by selecting the {{{Program}}} tab and selecting the input hex file as: {{{panel.hex}}}, and then programming the chip.
+4. Program the fuses - this is done from the **Fuses** tab – these options should be set: **Preserve EEPROM memory through chip erase cycle** to on, and  set clock rate to the last choice: **Ext. Crystal/Resonator High Freq.: Start-up time 16K CK + 64 ms**. It is also a good idea to set **Brown-out detection level at VCC=4.0V** and **Brown-out detection enabled**.
+5. Program the EEPROM on the Atmega8 by selecting the **Program** tab and electing the input hex file as: `panel.eep`, and then programming the chip.
+6. Program the flash on the Atmega8 by selecting the **Program** tab and selecting the input hex file as: `panel.hex`, and then programming the chip.
 7. If this is all done correctly the LED should display 00 and the display should be bright with no flicker. If it appears dull or flickery - the clock was probably not set correctly. It is always a good idea to verify both the program and the fuses to make sure these are set correctly.
 
-For programming many panels this process can be automated by using the {{{Auto}}} tab and selecting program FLASH, program EEPROM, and program fuses. Once a panel is programmed it needs to be addressed, this is done using the PControl software.
+For programming many panels this process can be automated by using the **Auto** tab and selecting program FLASH, program EEPROM, and program fuses. Once a panel is programmed it needs to be addressed, this is done using the PControl software.
 
 # Controller
 
@@ -137,13 +137,13 @@ Programming the controller is similar to the process for programming each panel.
 1. Power the Controller board if using the AVR ISP, otherwise power the STK 500, and connect the programming device to the 6 pin Controller ISP header (labeled J7 on the PCB).
 2. Open AVR Studio and start the AVR programming tool STK500/AVRISP from the tools menu.
 3. Test the connection by selecting the Atmega128 device from the drop-down menu, and then in the advanced tab try to read signature. If these match, move on, otherwise check the connections (rotate connector), restart, etc.
-4. Program the fuses - this is done from the {{{Fuses}}} tab - a few options should be set: {{{ATMega103 compatibility mode}}} must be set to OFF, {{{JTAG interface enable}}} must be set to OFF, and clock rate must be set to the last choice: {{{Ext. Crystal/Resonator High Freq.: Start-up time 16K CK + 64 ms}}}. It is also a good idea to set {{{Brown-out detection level at VCC=4.0V}}} and {{{Brown-out detection enabled}}}.
+4. Program the fuses - this is done from the **Fuses** tab - a few options should be set: **ATMega103 compatibility mode** must be set to OFF, **JTAG interface enable** must be set to OFF, and clock rate must be set to the last choice: **Ext. Crystal/Resonator High Freq.: Start-up time 16K CK + 64 ms**. It is also a good idea to set **Brown-out detection level at VCC=4.0V** and **Brown-out detection enabled**.
 5. There is no EEPROM file needed for this application.
-6. Program the flash on the Atmega128 by selecting the {{{Program}}} tab and selecting the input hex file as: {{{mainctrl.hex}}}, and then programming the chip.
+6. Program the flash on the Atmega128 by selecting the **Program** tab and selecting the input hex file as: `mainctrl.hex`, and then programming the chip.
 7. It is always a good idea to verify both the program and the fuses to make sure these are set correctly.
 8. To program the CompactFlash controller, just repeat steps 1-7, except for:
     1. Unplug the CF card if there is one in the socket. Also plug the 6 pin ISP cable into the 6 pin ISP header for the CF controller (labeled J8 on the PCB). 
-9. program with the file {{{cfctrl.hex}}}.
+9. program with the file `cfctrl.hex`.
 
 # To-dos & Wish List
 
@@ -151,7 +151,7 @@ As presented the system is fully functional and has been in regular use for more
 
 - programming of the panels from the Matlab GUI, maybe even address them during programming. This would be done using the command line interface to the AVR Studio, or similar. **Possible but not yet implemented in PDC v3.**
 - A small box that converts ±5 V to two distinct 0-5 V lines, mapping positive voltage to one and negative to the other. This would really simplify using certain signals with controller. Ideally, put 2 of these in one box (will need independent power). **Not necessary with PDC v3, since inputs and outputs can go ±5 V.**
-- program panels when they are plugged in, so they don’t need to be programmed independently. Apparently this is possible, especially since the panels are set up to communicate with the TWI interface. Look at {{{Boot Loader Support}}} section in the AVR documentation. **PDC v3 and more recent software development supports this.**
+- program panels when they are plugged in, so they don’t need to be programmed independently. Apparently this is possible, especially since the panels are set up to communicate with the TWI interface. Look at **Boot Loader Support** section in the AVR documentation. **PDC v3 and more recent software development supports this.**
 - re-mapable greenscales – the idea here is to be able to use binary, 2 level, patters and then be able to arbitrarily map the 0 and 1 values to any of the 8 greenscale levels. This scheme has basically been worked out (is in the distributed panels code, but commented out). This system needs to be tested, etc.
 - more efficient CF reading – that would start moving the bytes from the FIFO before the pattern is completely dumped – this should provide at least 10% faster frame rates. **Superseded by faster SD card reading in PDC v3**
 - more user-friendly installation that checks the CF card location, makes a temp folder if necessary, etc. 
