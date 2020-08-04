@@ -2,7 +2,7 @@
 
 Author: [Michael Reiser](https://github.com/mbreiser)
 
-This is a rather new system and still has a very small user community. As we get more users, it is very important to make use of peoples' experiences, suggestions, and improvements. I am especially eager to have people offer to improve the documentation. Please send any updates, improvements, troubleshooting suggestions, etc. to the mailing list (after joining it, of course). This page documents the technical details of the system. A [user guide](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/flight_simulator_user_guide3.doc), written by Mark Frye, Michael Dickinson, and Michael Reiser, introduces new users to this system (and its use as a flight arena for flies).
+This is a rather new system and still has a very small user community. As we get more users, it is very important to make use of peoples' experiences, suggestions, and improvements. I am especially eager to have people offer to improve the documentation. Please send any updates, improvements, troubleshooting suggestions, etc. to the mailing list (after joining it, of course). This page documents the technical details of the system. A [user guide](https://github.com/reiserlab/Panel-G3-Software/blob/master/assets/flight_simulator_user_guide3.doc), written by Mark Frye, Michael Dickinson, and Michael Reiser, introduces new users to this system (and its use as a flight arena for flies).
 
 A methods paper has been published that describes most of the basics of this system: [A modular display system for insect behavioral neuroscience](https://doi.org/10.1016/j.jneumeth.2007.07.019). Reiser MB, Dickinson MH. J Neurosci Methods. 2008 Jan 30;167(2):127-39.
 
@@ -50,7 +50,7 @@ There are some basic tools needed to use the system:
 
 This code is no longer officially supported or maintained, but has been used for years by at least 10 labs. The code is distributed “as is”; it works for me and I hope it works for you. **Michael Reiser and the Dickinson Lab are not liable for any damage caused by using (or misusing) this code.** Remember, programming microcontrollers is not as safe as PC programming, extreme caution must be taken to ensure that all connections are correct, and that the circuit boards are functioning – if anything smells like it is burning or gets hot – turn off immediately and recheck everything. 
 
-- [Panel Files Release 2](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/Panels_R2.zip)
+- [Panel Files Release 2](https://github.com/reiserlab/Panel-G3-Software/blob/master/assets/Panels_R2.zip)
 
 There are many changes that are included in the second release:
 
@@ -80,8 +80,8 @@ The panels are the display devices in the system. They are individually addresse
 The panels are a small package that contains a circuit board with a microprocessor and line driver, and an 8x8 LED dot matrix display. A full parts list and schematic is found in [Panel Parts](#Panel-Parts). Each Panel contains an Atmel Atmega8 microcontroller. If you plan to program the Atmel chip, it is a good idea to read the Atmega8 spec sheet. The other chip on the circuit board is an 8-channel darlington driver which acts as a current sink. Current is sourced from the Atmega8's outputs and then passes through a current limiting resistor and one column of the 8x8 LED display. An individual LED is turned on only if the corresponding row line is enabled on the 8-channel current sink, allowing current to flow. In this way it is possible to scan the entire 8x8 array
 and thus 64 LEDs can be individually controlled with 16 lines. Of course, for this to happen no more than 1 row of LEDs can actually be on at any one time, and so the LEDs must be scanned quickly to prevent the perception of flicker. Currently the entire display is refreshed at 4 kHz, and every LED that is on, is only on 12.5% of the time. 
 
-- [Panel v2.1 PCB (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/resources/Panel_PCB_v21.pdf)
-- [v2.1 Panel schematic (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/resources/Panel_schematic_v21.pdf)
+- [Panel v2.1 PCB (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/assets/Panel_PCB_v21.pdf)
+- [v2.1 Panel schematic (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/assets/Panel_schematic_v21.pdf)
 
 ## Panel Software
 
@@ -118,8 +118,8 @@ The Controller reads in pattern data from the CF card memory, accepts commands f
 
 The controller board contains 2 Atmega128 microcontrollers, one is dedicated to reading the pattern data from the CompactFlash card, and the other communicates with the PC and the panels display. The PCB design has been modified, so that connections with a case are rather simple.
 
-* [Controller v2.2 PCB (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/resources/Controller_PCB_v22.pdf)
-* [Controller v2.2 schematic (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/resources/Controller_schematic_v22.pdf)
+* [Controller v2.2 PCB (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/assets/Controller_PCB_v22.pdf)
+* [Controller v2.2 schematic (pdf)](https://github.com/reiserlab/Panel-G3-Hardware/blob/master/assets/Controller_schematic_v22.pdf)
 
 ### Power supplies
 
@@ -204,7 +204,7 @@ These parts are required to make 1 panel. Part descriptions for major components
 
 | quantity | part description               | source & p/n |
 | -------- | ------------------------------ | ------------ |
-|1         |  8*8 green [LED display](https://github.com/reiserlab/Panel-G3-Software/blob/master/resources/Green%20Panels%20BM-10288MD.pdf)    | American Bright, BM-10288MI ($2.50)|
+|1         |  8*8 green [LED display](https://github.com/reiserlab/Panel-G3-Software/blob/master/assets/Green%20Panels%20BM-10288MD.pdf)    | American Bright, BM-10288MI ($2.50)|
 |1         |  8 Pin rt angle male header  | Major League, LTSHR-108-S-02-A-T ($0.23)|
 |1         |  8 Pin rt angle fem. header  | Major League, SSHR-108-S-02-L-T ($0.38)|
 |8         |   82 Ohm resistor, 1/10W, 1%, 0603 package | Digikey, 311-82.0HTR-ND ($0.005)|
